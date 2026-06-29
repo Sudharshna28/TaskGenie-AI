@@ -9,7 +9,7 @@ function AIPlanner() {
     setLoading(true);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/planner/auto");
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/planner/auto`);
 
       const data = await res.json();
 

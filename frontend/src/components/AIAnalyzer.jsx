@@ -11,7 +11,7 @@ function AIAnalyzer({ refresh }) {
 
     setLoading(true);
 
-    const res = await fetch("http://127.0.0.1:8000/analyze", {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/analyze`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -30,7 +30,7 @@ function AIAnalyzer({ refresh }) {
 
   const addAllTasks = async () => {
     for (const task of tasks) {
-      await fetch("http://127.0.0.1:8000/tasks", {
+      await fetch(`${import.meta.env.VITE_API_URL}/tasks`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

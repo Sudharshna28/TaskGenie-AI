@@ -14,7 +14,7 @@ function App() {
 
   const fetchTasks = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:8000/tasks");
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/tasks`);
       const data = await res.json();
       setTasks(data);
     } catch (err) {

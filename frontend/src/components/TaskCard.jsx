@@ -11,7 +11,7 @@ function TaskCard({ task, refresh }) {
   };
 
   const deleteTask = async () => {
-    await fetch(`http://127.0.0.1:8000/tasks/${task.id}`, {
+    await fetch(`${import.meta.env.VITE_API_URL}/tasks/${task.id}`, {
       method: "DELETE",
     });
 
